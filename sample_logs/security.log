@@ -1,0 +1,9 @@
+
+2026-12-18 10:00:01 INFO User admin logged in successfully from 192.168.1.10
+2026-12-18 10:01:12 WARNING Failed password for root from 203.0.113.45
+2026-12-18 10:02:30 ALERT Multiple failed login attempts from 198.51.100.23
+2026-12-18 10:03:15 CRITICAL SQL injection attempt UNION SELECT from 192.0.2.55
+2026-12-18 10:04:10 INFO Firewall blocked connection from 203.0.113.77
+2026-12-18 10:05:20 ALERT Port scan detected from 198.51.100.88
+2026-12-18 10:06:30 INFO User guest logged in successfully from 192.168.1.20
+2026-12-18 10:07:40 CRITICAL Ransomware malware detected on workstation
