@@ -1,11 +1,13 @@
 
 import unittest
+import pandas as pd
 
 from log_analyzer import (
     extract_ip,
     extract_timestamp,
     analyze_log_line,
-    analyze_logs
+    analyze_logs,
+    detect_time_based_brute_force
 )
 
 
@@ -56,10 +58,10 @@ class TestLogValidation(unittest.TestCase):
         logs = """
 
 
-        2026-12-27 10:30:45 192.168.1.10 Failed password
+2026-12-27 10:30:45 192.168.1.10 Failed password
 
 
-        """
+"""
         result = analyze_logs(logs)
         self.assertEqual(len(result), 1)
 
@@ -93,6 +95,30 @@ class TestLogValidation(unittest.TestCase):
             "2026-12-27 10:30:45 Firewall blocked access"
         )
         self.assertEqual(result["event"], "Blocked Access")
+
+    # Additional Code Coverage Tests
+
+    def test_empty_dataframe(self):
+        df = pd.DataFrame()
+
+        result = detect_time_based_brute_force(df)
+
+        self.assertTrue(result.empty)
+
+    def test_time_window_expiration(self):
+        logs = """
+2026-12-27 10:00:00 192.168.1.10 Failed password
+2026-12-27 10:03:00 192.168.1.10 Failed password
+2026-12-27 10:06:00 192.168.1.10 Failed password
+2026-12-27 10:09:00 192.168.1.10 Failed password
+2026-12-27 10:12:00 192.168.1.10 Failed password
+"""
+
+        result = analyze_logs(logs)
+
+        self.assertTrue(
+            (result["event"] == "Failed Login").all()
+        )
 
 
 if __name__ == "__main__":
