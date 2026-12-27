@@ -1,0 +1,47 @@
+SECURITY LOG ANALYZER - TEST REPORT
+=============================================
+Date and Time: 2026-12-27 05:29:41.378428
+
+TEST SUMMARY
+---------------------------------------------
+Total Tests: 20
+Passed: 20
+Failed: 0
+Errors: 0
+Skipped: 0
+Pass Rate: 100.00%
+
+PASSED TESTS
+---------------------------------------------
+[PASS] test_log_analyzer.TestLogAnalyzer.test_brute_force_detection
+[PASS] test_log_analyzer.TestLogAnalyzer.test_empty_logs
+[PASS] test_log_analyzer.TestLogAnalyzer.test_failed_login
+[PASS] test_log_analyzer.TestLogAnalyzer.test_invalid_ip
+[PASS] test_log_analyzer.TestLogAnalyzer.test_normal_login
+[PASS] test_log_analyzer.TestLogAnalyzer.test_sql_injection
+[PASS] test_log_validation.TestLogValidation.test_blank_lines_are_ignored
+[PASS] test_log_validation.TestLogValidation.test_blocked_access_detection
+[PASS] test_log_validation.TestLogValidation.test_empty_log_file
+[PASS] test_log_validation.TestLogValidation.test_invalid_ip_address
+[PASS] test_log_validation.TestLogValidation.test_log_without_timestamp
+[PASS] test_log_validation.TestLogValidation.test_malformed_timestamp_format
+[PASS] test_log_validation.TestLogValidation.test_malware_detection
+[PASS] test_log_validation.TestLogValidation.test_missing_timestamp
+[PASS] test_log_validation.TestLogValidation.test_multiple_ip_addresses
+[PASS] test_log_validation.TestLogValidation.test_no_ip_address
+[PASS] test_log_validation.TestLogValidation.test_port_scan_detection
+[PASS] test_log_validation.TestLogValidation.test_privilege_escalation_detection
+[PASS] test_log_validation.TestLogValidation.test_valid_ip_address
+[PASS] test_log_validation.TestLogValidation.test_valid_timestamp
+
+FAILED TESTS
+---------------------------------------------
+
+TEST ERRORS
+---------------------------------------------
+
+SKIPPED TESTS
+---------------------------------------------
+
+FINAL RESULT: ALL EXECUTED TESTS PASSED
+=============================================
